@@ -1,5 +1,5 @@
 # Precondition
-Okay application must be installed on the device and enrolled.
+Okay application must be installed on the device and **enrolled**.
 
 # Linking
 To link service throw Okay first of all you need receive **linking code** from tenant-server. [Example](https://github.com/Okaythis/okay-example)
@@ -21,4 +21,23 @@ val sendIntent = Intent().apply {
             type = "text/plain"
         }
         startActivityForResult(sendIntent, REQUEST_CODE_FOR_LINKING)
+```
+
+## Receive linking result
+If the Linking was successful you will receive **Activity.RESULT_OK** in onActivityResult().
+
+If the user canceled linking flow or there was a problem during linking you will receive **Activity.RESULT_CANCELED**
+
+Example:
+```kotlin
+override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_CODE_FOR_LINKING) {
+            when (resultCode) {
+                Activity.RESULT_OK -> "Tenant linked successful"
+                Activity.RESULT_CANCELED -> "Tenant not linked"
+                else -> "Tenant not linked"
+            }.apply { Toast.makeText(context, this, Toast.LENGTH_SHORT).show() }
+        }
+    }
 ```
